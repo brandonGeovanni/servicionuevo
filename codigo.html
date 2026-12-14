@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema de Inventario Hospitalario</title>
+
+    <link rel="stylesheet" href="codigo.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script type="module" src="codigo.js"></script>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <h1>Sistema de Inventario Hospitalario</h1>
+
+        <!-- QR DE ACCESO A LA PAGINA -->
+        <section class="acceso-pagina">
+
+            <h2>Acceso rápido al sistema</h2>
+
+            <p>
+                Escanea este código QR para ingresar
+                directamente al inventario hospitalario.
+            </p>
+
+            <div id="codigoAccesoQR"></div>
+
+            <small>Escanea para abrir el sistema</small>
+
+        </section>
+
+        <!-- MENU -->
+        <nav class="menu">
+
+            <button id="btnGenerar">
+                Generar código
+            </button>
+
+            <button id="btnInformacion">
+                Mostrar información
+            </button>
+
+        </nav>
+
+        <!-- SECCION GENERAR -->
+        <section id="seccionGenerar">
+
+            <h2>Registro de inventario</h2>
+
+            <label for="descripcion">Descripción:</label>
+
+            <input
+                type="text"
+                id="descripcion"
+                placeholder="Descripción del equipo"
+                oninput="this.value=this.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 ]/g,'')"
+                required
+            >
+
+            <label for="numeroInventario">
+                Número Nacional de Inventario:
+            </label>
+
+            <input
+                type="text"
+                id="numeroInventario"
+                placeholder="Ejemplo: INV2026001"
+                oninput="this.value=this.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/g,'')"
+                required
+            >
+
+            <label for="avance">Avance:</label>
+
+            <input
+                type="text"
+                id="avance"
+                placeholder="Ejemplo: EnProceso50"
+                oninput="this.value=this.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/g,'')"
+                required
+            >
+
+            <button id="generar" class="btn-generar">
+                Generar QR
+            </button>
+
+            <div id="codigoQR"></div>
+
+            <p id="estado">Esperando información...</p>
+
+            <button id="descargar" disabled>
+                Descargar QR
+            </button>
+
+        </section>
+
+        <!-- SECCION INFORMACION -->
+        <section id="seccionInformacion" hidden>
+
+            <h2>Acceso a la información</h2>
+
+            <div id="login">
+
+                <input
+                    type="text"
+                    id="usuario"
+                    placeholder="Usuario"
+                >
+
+                <input
+                    type="password"
+                    id="contrasena"
+                    placeholder="Contraseña"
+                >
+
+                <button id="btnLogin">
+                    Iniciar sesión
+                </button>
+
+                <p id="mensajeLogin"></p>
+
+            </div>
+
+            <!-- PANEL DE INFORMACION -->
+            <div id="panelInformacion" hidden>
+
+                <h2>Inventario hospitalario</h2>
+
+                <div id="listaInformacion"></div>
+
+                <button id="btnCerrarSesion">
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
